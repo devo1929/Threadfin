@@ -2453,7 +2453,7 @@ function changeChannelLogo(epgMapId: string) {
   const xmlTvIdInput = document.getElementById('xmltv-id-picker-input') as HTMLInputElement;
   const newXmlTvId = xmlTvIdInput.value;
 
-  const updateLogo = !BULK_EDIT || (document.getElementById('update-icon') as HTMLInputElement).checked;
+  const updateLogo = !BULK_EDIT && (document.getElementById('update-icon') as HTMLInputElement).checked;
 
   let logo: string;
 
@@ -2464,7 +2464,12 @@ function changeChannelLogo(epgMapId: string) {
     } else {
       logo = channel['tvg-logo'];
     }
+  }
 
+  var logoInput = (document.getElementById("channel-icon") as HTMLInputElement);
+  logoInput.value = logo
+  if (BULK_EDIT == false) {
+    logoInput.className = "changed"
   }
 
 }
