@@ -1989,7 +1989,7 @@ function changeChannelLogo(epgMapId) {
     const xmlTvFile = xmlTvFileSelect.options[xmlTvFileSelect.selectedIndex].value;
     const xmlTvIdInput = document.getElementById('xmltv-id-picker-input');
     const newXmlTvId = xmlTvIdInput.value;
-    const updateLogo = !BULK_EDIT || document.getElementById('update-icon').checked;
+    const updateLogo = !BULK_EDIT && document.getElementById('update-icon').checked;
     let logo;
     if (updateLogo == true && xmlTvFile != 'Threadfin Dummy') {
         if (SERVER['xepg']['xmltvMap'][xmlTvFile].hasOwnProperty(newXmlTvId)) {
@@ -1998,6 +1998,11 @@ function changeChannelLogo(epgMapId) {
         else {
             logo = channel['tvg-logo'];
         }
+    }
+    var logoInput = document.getElementById("channel-icon");
+    logoInput.value = logo;
+    if (BULK_EDIT == false) {
+        logoInput.className = "changed";
     }
 }
 function savePopupData(dataType, id, remove, option) {
